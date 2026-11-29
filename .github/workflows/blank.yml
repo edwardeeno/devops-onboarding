@@ -1,0 +1,19 @@
+name: My First Workflow
+
+on: [push]
+
+jobs:
+  say-hello:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Say hello
+        run: echo "Hello from ${{ github.actor }}! This is my first GitHub Action."
+
+      - name: Show repository name
+        run: echo "This workflow is running in the ${{ github.repository }} repository."
+
+      - name: List files
+        run: ls -la
